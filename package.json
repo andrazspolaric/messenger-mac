@@ -1,0 +1,61 @@
+{
+  "name": "messenger-mac",
+  "version": "1.0.0",
+  "buildNumber": 10,
+  "description": "Native Mac app for Facebook Messenger",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "minify": "node scripts/minify.js",
+    "build": "electron-builder --mac",
+    "build:dmg": "electron-builder --mac dmg",
+    "build:arm64": "node scripts/build-prod.js",
+    "build:x64": "electron-builder --mac --x64"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "terser": "^5.44.1"
+  },
+  "build": {
+    "appId": "com.local.messenger",
+    "productName": "Messenger",
+    "compression": "maximum",
+    "asar": true,
+    "electronLanguages": [
+      "en",
+      "en-US",
+      "en-GB"
+    ],
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "entitlements": "assets/entitlements.mac.plist",
+      "entitlementsInherit": "assets/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Messenger needs access to your microphone for voice and video calls",
+        "NSCameraUsageDescription": "Messenger needs access to your camera for video calls"
+      }
+    },
+    "dmg": {
+      "title": "Messenger",
+      "icon": "assets/icon.icns"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "!**/*.map",
+      "!**/node_modules/**/*"
+    ]
+  }
+}

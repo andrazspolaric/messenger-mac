@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Preferences</title>
+  <style>
+    :root {
+      --bg-primary: #1a1a1c;
+      --bg-secondary: #2a2a2c;
+      --bg-tertiary: #3a3a3c;
+      --bg-hover: #404042;
+      --text-primary: #ffffff;
+      --text-secondary: #98989d;
+      --text-tertiary: #636366;
+      --accent: #0a84ff;
+      --accent-hover: #409cff;
+      --border: rgba(255,255,255,0.08);
+      --shadow: rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      user-select: none;
+      overflow-y: auto;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+      -webkit-app-region: no-drag;
+    }
+
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      margin: 25px auto 12px;
+      background: linear-gradient(135deg, #0088ff 0%, #0066ff 50%, #0044cc 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+    }
+
+    .app-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: white;
+    }
+
+    .header h1 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+
+    .header .version {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    /* Content - make interactive */
+    .content {
+      padding: 20px;
+      -webkit-app-region: no-drag;
+    }
+
+    /* Section */
+    .section {
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--text-secondary);
+    }
+
+    /* Setting Row */
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .setting-row:first-of-type {
+      border-top: none;
+    }
+
+    .setting-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .setting-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .setting-description {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Toggle Switch */
+    .toggle {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--bg-tertiary);
+      border-radius: 11px;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      top: 2px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: var(--accent);
+    }
+
+    .toggle input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(16px);
+    }
+
+    .toggle:hover .toggle-track {
+      background: var(--bg-hover);
+    }
+
+    .toggle input:checked:hover + .toggle-track {
+      background: var(--accent-hover);
+    }
+
+    /* Slider */
+    .slider-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .slider-value {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-width: 36px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100px;
+      height: 4px;
+      background: var(--bg-tertiary);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 1px 4px var(--shadow);
+      transition: transform 0.1s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(0.95);
+    }
+
+    /* Clickable Row */
+    .setting-row.clickable {
+      cursor: pointer;
+    }
+
+    .setting-row.clickable:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .setting-row.clickable:active {
+      background: var(--bg-hover);
+    }
+
+    .chevron {
+      color: var(--text-tertiary);
+      font-size: 16px;
+      font-weight: 300;
+      margin-left: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 16px 24px 20px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .footer-link {
+      font-size: 12px;
+      color: var(--accent);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .copyright {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="app-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.37.26.61l.03 1.9c.01.42.45.69.82.51l2.12-1.06c.15-.08.33-.1.5-.06.74.2 1.54.31 2.37.31 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2z"/>
+      </svg>
+    </div>
+    <h1>Messenger Preferences</h1>
+    <div class="version" id="versionText">Version 1.0.0</div>
+  </div>
+
+  <div class="content">
+    <div class="section">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        Appearance
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Focus Mode</div>
+          <div class="setting-description">Hide chat list, show only conversation</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="focusMode">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Always Show Sidebar</div>
+          <div class="setting-description">Keep icon bar visible instead of auto-hide</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="showIconBar">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Zoom Level</div>
+        </div>
+        <div class="slider-control">
+          <input type="range" id="zoom" min="70" max="150" step="10">
+          <span class="slider-value" id="zoomValue">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        Behavior
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Launch at Login</div>
+          <div class="setting-description">Start Messenger when you log in to your Mac</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="startAtLogin">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Keep in Menu Bar</div>
+          <div class="setting-description">Continue running when window is closed</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="hideToTray">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        Notifications
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Notification Sound</div>
+          <div class="setting-description">Play sound for new messages</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notificationSound">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Show Preview</div>
+          <div class="setting-description">Show message content in notifications</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notificationPreview">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Show Unread Count</div>
+          <div class="setting-description">Show number instead of red dot in dock</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="badgeShowCount">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+        Language
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Spell Check Language</div>
+          <div class="setting-description">Language for spell checking</div>
+        </div>
+        <select id="spellCheckLanguage" style="
+          background: var(--bg-tertiary);
+          color: var(--text-primary);
+          border: none;
+          border-radius: 6px;
+          padding: 6px 10px;
+          font-size: 12px;
+          cursor: pointer;
+          outline: none;
+          min-width: 120px;
+        ">
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="es-ES">Spanish</option>
+          <option value="fr-FR">French</option>
+          <option value="de-DE">German</option>
+          <option value="it-IT">Italian</option>
+          <option value="pt-BR">Portuguese (BR)</option>
+          <option value="nl-NL">Dutch</option>
+          <option value="pl-PL">Polish</option>
+          <option value="ru-RU">Russian</option>
+          <option value="uk-UA">Ukrainian</option>
+          <option value="sl-SI">Slovenian</option>
+          <option value="hr-HR">Croatian</option>
+          <option value="cs-CZ">Czech</option>
+          <option value="sk-SK">Slovak</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        Quick Access
+      </div>
+      <div class="setting-row clickable" id="openShortcuts">
+        <div class="setting-info">
+          <div class="setting-label">Keyboard Shortcuts</div>
+          <div class="setting-description">View all available shortcuts</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+      <div class="setting-row clickable" id="openMessengerSettings">
+        <div class="setting-info">
+          <div class="setting-label">Messenger Settings</div>
+          <div class="setting-description">Theme, notifications, and privacy</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="copyright">Made with care for macOS</div>
+  </div>
+
+  <script>
+    // Cache DOM elements for better performance
+    const elements = {
+      focusMode: document.getElementById('focusMode'),
+      showIconBar: document.getElementById('showIconBar'),
+      zoom: document.getElementById('zoom'),
+      zoomValue: document.getElementById('zoomValue'),
+      startAtLogin: document.getElementById('startAtLogin'),
+      hideToTray: document.getElementById('hideToTray'),
+      notificationSound: document.getElementById('notificationSound'),
+      notificationPreview: document.getElementById('notificationPreview'),
+      badgeShowCount: document.getElementById('badgeShowCount'),
+      spellCheckLanguage: document.getElementById('spellCheckLanguage'),
+      openShortcuts: document.getElementById('openShortcuts'),
+      openMessengerSettings: document.getElementById('openMessengerSettings')
+    };
+
+    // Load version
+    window.messengerApp.getVersion().then(version => {
+      document.getElementById('versionText').textContent = 'Version ' + version;
+    });
+
+    // Load settings using preload API
+    window.messengerApp.getSettings().then(settings => {
+      elements.focusMode.checked = settings.focusMode;
+      elements.showIconBar.checked = settings.showIconBar;
+      elements.zoom.value = settings.fontSize;
+      elements.zoomValue.textContent = settings.fontSize + '%';
+      elements.startAtLogin.checked = settings.startAtLogin;
+      elements.hideToTray.checked = settings.hideToTray;
+      elements.notificationSound.checked = settings.notificationSound;
+      elements.notificationPreview.checked = settings.notificationPreview;
+      elements.badgeShowCount.checked = settings.badgeShowCount !== false;
+      if (settings.spellCheckLanguages && settings.spellCheckLanguages[0]) {
+        elements.spellCheckLanguage.value = settings.spellCheckLanguages[0];
+      }
+    });
+
+    // Helper to send setting changes
+    const setSetting = (key, value) => window.messengerApp.setSetting(key, value);
+
+    // Toggle handlers
+    elements.focusMode.addEventListener('change', (e) => setSetting('focusMode', e.target.checked));
+    elements.showIconBar.addEventListener('change', (e) => setSetting('showIconBar', e.target.checked));
+    elements.startAtLogin.addEventListener('change', (e) => setSetting('startAtLogin', e.target.checked));
+    elements.hideToTray.addEventListener('change', (e) => setSetting('hideToTray', e.target.checked));
+    elements.notificationSound.addEventListener('change', (e) => setSetting('notificationSound', e.target.checked));
+    elements.notificationPreview.addEventListener('change', (e) => setSetting('notificationPreview', e.target.checked));
+    elements.badgeShowCount.addEventListener('change', (e) => setSetting('badgeShowCount', e.target.checked));
+
+    // Zoom slider
+    elements.zoom.addEventListener('input', (e) => {
+      elements.zoomValue.textContent = e.target.value + '%';
+    });
+    elements.zoom.addEventListener('change', (e) => setSetting('fontSize', parseInt(e.target.value)));
+
+    // Spell check language
+    elements.spellCheckLanguage.addEventListener('change', (e) => {
+      setSetting('spellCheckLanguages', [e.target.value]);
+    });
+
+    // Navigation
+    elements.openShortcuts.addEventListener('click', () => window.messengerApp.openShortcuts());
+    elements.openMessengerSettings.addEventListener('click', () => window.messengerApp.openMessengerSettings());
+  </script>
+</body>
+</html>

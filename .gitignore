@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (DMG uploaded to GitHub Releases)
+dist/
+src-backup/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Misc
+*.blockmap
